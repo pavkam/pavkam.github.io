@@ -86,6 +86,11 @@
   <meta property="og:site_name" content="{{ site.title }}">
   {% endif %}
 
+  {%- comment -%}
+    Link previews use the post's own image. Facebook needs at least 200px on each
+    side and these files are smaller, so posts that use them keep the avatar.
+  {%- endcomment -%}
+  {%- assign small_imgs = "/assets/img/archive.png,/assets/img/cant-wait-to-fire-you.png,https://raw.githubusercontent.com/pavkam/tzdb/master/media/logo.jpg" | split: "," -%}
   {%- capture img -%}
     {%- if page.share-img -%}
       {{ page.share-img }}
@@ -97,6 +102,10 @@
       {%- endif -%}
     {%- elsif page.thumbnail-img -%}
       {{ page.thumbnail-img }}
+    {%- elsif small_imgs contains page.image -%}
+      {{ site.avatar }}
+    {%- elsif page.image -%}
+      {{ page.image }}
     {%- elsif site.avatar -%}
       {{ site.avatar }}
     {% endif %}
@@ -122,7 +131,8 @@
   <link rel="canonical" href="{{ page.url | absolute_url | strip_index }}">
   {% endif %}
 
-  {% if img != "" and img != site.avatar %}
+  {%- comment -%} The large card crops to a wide strip and most post images are square, so it needs share-img. {%- endcomment -%}
+  {% if page.share-img or page.cover-img or page.thumbnail-img %}
   <meta name="twitter:card" content="summary_large_image">
   {% else %}
   <meta name="twitter:card" content="summary">
