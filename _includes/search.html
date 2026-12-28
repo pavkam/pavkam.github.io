@@ -1,15 +1,8 @@
 {% if site.post_search %}
 <div class="overlay" id="search-overlay" hidden>
   <div class="overlay__frame">
-    <span class="panel__tab">QUERY</span>
-
-    <button class="overlay__exit" type="button" id="nav-search-exit" title="Close (ESC)">ESC</button>
-
-    <label class="overlay__promptline" for="nav-search-input">
-      <span class="overlay__prompt">&gt;</span>
-      <input type="text" id="nav-search-input" placeholder="type to search_" autocomplete="off" spellcheck="false">
-    </label>
-
+    <div class="sheet__bar"><label for="nav-search-input">Search</label><button type="button" id="nav-search-exit">Esc: close</button></div>
+    <input type="text" id="nav-search-input" placeholder="Title or tag" autocomplete="off" spellcheck="false">
     <ul class="filelist" id="search-results-container"></ul>
   </div>
 
@@ -39,8 +32,8 @@
       searchInput: document.getElementById('nav-search-input'),
       resultsContainer: document.getElementById('search-results-container'),
       json: searchjson,
-      searchResultTemplate: '<li class="filelist__row"><a class="filelist__link" href="{url}"><time class="filelist__date">{date}</time><span class="filelist__name">{title}</span></a></li>',
-      noResultsText: '<li class="filelist__row filelist__row--empty">NO MATCHING SECTORS</li>'
+      searchResultTemplate: '<li><a class="filelist__link" href="{url}"><time class="filelist__date">{date}</time><span class="filelist__name">{title}</span></a></li>',
+      noResultsText: '<li class="filelist__empty">No matching entries</li>'
     });
   </script>
 </div>

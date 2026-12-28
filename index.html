@@ -10,13 +10,12 @@ subtitle: A hodgepodge of marginally interesting thoughts
 {% assign oldest = site.posts | last %}
 
 <section class="boot">
-  <span class="panel__tab">BOOT</span>
-
   <pre class="boot__logo" aria-hidden="true">████ █  █  ██  █  █  ███ █  █ ████
  ██  █  █ █  █ █  █ █    █  █  ██
  ██  ████ █  █ █  █ █ ██ ████  ██
  ██  █  █ █  █ █  █ █  █ █  █  ██
  ██  █  █  ██   ██   ███ █  █  ██
+
 ███  █  █ █  █ ███   ███ ████ ████ ███
 █  █ █  █ ████ █  █ ██    ██  █    █  █
 █  █ █  █ ████ ███   ██   ██  ███  ███
@@ -26,34 +25,25 @@ subtitle: A hodgepodge of marginally interesting thoughts
   <h1 class="sr-only">{{ site.title }}</h1>
   <p class="boot__sub">{{ page.subtitle }}</p>
 
-  <dl class="readout-grid readout-grid--boot">
-    <div class="readout-grid__pair"><dt>OPERATOR</dt><dd>{{ site.author }}</dd></div>
-    <div class="readout-grid__pair"><dt>ENTRIES</dt><dd>{{ total }}</dd></div>
-    <div class="readout-grid__pair"><dt>TAGS</dt><dd>{{ tagcount }}</dd></div>
-    <div class="readout-grid__pair"><dt>SINCE</dt><dd>{{ oldest.date | date: "%Y" }}</dd></div>
-    <div class="readout-grid__pair"><dt>STATUS</dt><dd class="ok">READY</dd></div>
+  <dl class="readouts">
+    <div><dt>Operator</dt><dd>{{ site.author }}</dd></div>
+    <div><dt>Entries</dt><dd>{{ total }}</dd></div>
+    <div><dt>Tags</dt><dd>{{ tagcount }}</dd></div>
+    <div><dt>Since</dt><dd>{{ oldest.date | date: "%Y" }}</dd></div>
   </dl>
 </section>
 
-<h2 class="screen__title"><span class="screen__title-mark">&gt;&gt;</span> ENTRY CATALOG</h2>
-
+<section class="sheet sheet--list" aria-labelledby="catalog">
+<h2 class="sheet__bar" id="catalog">Entry catalog</h2>
 {% assign offset = paginator.page | minus: 1 | times: paginator.per_page %}
 {% include catalog.html posts=paginator.posts offset=offset %}
 
+</section>
+
 {% if paginator.total_pages > 1 %}
-<nav class="pager pager--list">
-  <span class="pager__tab">PAGE {{ paginator.page }} / {{ paginator.total_pages }}</span>
-
-  {% if paginator.previous_page %}
-    <a class="pager__btn" href="{{ paginator.previous_page_path | relative_url }}"><span class="pager__dir">&lt; NEWER</span></a>
-  {% else %}
-    <span class="pager__btn pager__btn--empty"><span class="pager__dir">&lt; NEWER</span></span>
-  {% endif %}
-
-  {% if paginator.next_page %}
-    <a class="pager__btn" href="{{ paginator.next_page_path | relative_url }}"><span class="pager__dir">OLDER &gt;</span></a>
-  {% else %}
-    <span class="pager__btn pager__btn--empty"><span class="pager__dir">OLDER &gt;</span></span>
-  {% endif %}
+<nav class="pager pager--list" aria-label="Pages">
+  {% if paginator.previous_page %}<a class="pager__btn" href="{{ paginator.previous_page_path | relative_url }}">Newer</a>{% endif %}
+  <span>Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+  {% if paginator.next_page %}<a class="pager__btn pager__btn--next" href="{{ paginator.next_page_path | relative_url }}">Older</a>{% endif %}
 </nav>
 {% endif %}

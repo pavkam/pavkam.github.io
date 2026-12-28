@@ -36,19 +36,19 @@ post_search: true
 link-tags: true
 title-separator: "-"
 
-# --- 8-bit console palette -------------------------------------------------
+# --- Terminal palette ------------------------------------------------------
 # Every colour in assets/css/crt.css resolves from these. Retune here.
-crt-bg: "#000a02"        # tube black, faint green cast
-crt-panel: "#031207"     # raised panel fill
-crt-green: "#33ff66"     # primary phosphor
-crt-green-hi: "#ccffdb"  # hot phosphor / headings
-crt-green-mid: "#19b347" # secondary text
-crt-green-dim: "#0d7a33" # meta, labels
-crt-line: "#0a4d22"      # rules, borders, pixel shadows
-crt-amber: "#ffb000"     # sparing accent (string literals, warnings)
+crt-bg: "#020c05"        # the tube
+crt-panel: "#053b1d"     # fill of a selected box, quiet rules
+crt-green: "#00a44b"     # solid bars
+crt-green-mid: "#27b566" # labels, dates, headings
+crt-line: "#12944c"      # box outlines
+crt-text: "#c3dccc"      # reading text
+crt-lit: "#e6f5ec"       # whatever is selected
+crt-link: "#48d1c1"      # links
 
 # Browser chrome / PWA colour
-mobile-theme-col: "#000a02"
+mobile-theme-col: "#020c05"
 
 timezone: "Europe/Dublin"
 markdown: kramdown

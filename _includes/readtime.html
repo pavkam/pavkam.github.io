@@ -4,4 +4,4 @@
 {%- endcomment -%}
 {%- assign words = page.content | strip_html | number_of_words -%}
 {%- assign minutes = words | divided_by: 200 -%}
-{%- if minutes < 1 -%}&lt; 1 MIN{%- else -%}{{ minutes }} MIN{%- endif -%}
+{%- if minutes < 1 -%}under 1 min{%- else -%}{{ minutes }} min{%- endif -%}

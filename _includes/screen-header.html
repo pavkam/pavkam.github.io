@@ -23,42 +23,25 @@
 </div>
 {%- endif -%}
 
-<header class="panel panel--header">
-  <span class="panel__tab">{% if include.type == "post" %}ENTRY{% else %}PAGE{% endif %}</span>
-
-  <h1 class="panel__title">{% if page.title %}{{ page.title | strip_html }}{% else %}UNTITLED{% endif %}<span class="caret"></span></h1>
-
+<header class="head">
+  <h1 class="head__title">{{ page.title | default: "Untitled" | strip_html }}</h1>
   {%- if page.subtitle %}
-    <p class="panel__sub">{{ page.subtitle | strip_html }}</p>
+  <p class="head__facts">{{ page.subtitle | strip_html }}</p>
   {%- endif %}
-
-  <dl class="readout-grid">
-    {%- if include.type == "post" %}
-      <div class="readout-grid__pair">
-        <dt>DATE</dt><dd>{{ page.date | date: date_format }}</dd>
-      </div>
-      {%- if page.last-updated %}
-      <div class="readout-grid__pair">
-        <dt>UPDATED</dt><dd>{{ page.last-updated | date: date_format }}</dd>
-      </div>
-      {%- endif %}
-      <div class="readout-grid__pair">
-        <dt>LENGTH</dt><dd>{% include readtime.html %}</dd>
-      </div>
-      {%- if page.tags.size > 0 %}
-      <div class="readout-grid__pair readout-grid__pair--wide">
-        <dt>TAGS</dt>
-        <dd class="taglist">
-          {%- for tag in page.tags -%}
-            <a class="tag" href="{{ '/tags' | relative_url }}#{{- tag -}}">{{- tag -}}</a>
-          {%- endfor -%}
-        </dd>
-      </div>
-      {%- endif %}
-    {%- else %}
-      <div class="readout-grid__pair">
-        <dt>STATUS</dt><dd>READY</dd>
-      </div>
+  {%- if include.type == "post" %}
+  <dl class="head__facts readouts">
+    <div><dt>Date</dt><dd>{{ page.date | date: date_format }}</dd></div>
+    {%- if page.last-updated %}
+    <div><dt>Updated</dt><dd>{{ page.last-updated | date: date_format }}</dd></div>
+    {%- endif %}
+    <div><dt>Length</dt><dd>{% include readtime.html %}</dd></div>
+    {%- if page.tags.size > 0 %}
+    <div><dt>Tags</dt><dd class="taglist">
+      {%- for tag in page.tags -%}
+        <a class="tag" href="{{ '/tags' | relative_url }}#{{- tag -}}">{{- tag -}}</a>
+      {%- endfor -%}
+    </dd></div>
     {%- endif %}
   </dl>
+  {%- endif %}
 </header>

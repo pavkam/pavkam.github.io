@@ -6,47 +6,41 @@ Live at **[pavkam.dev](https://pavkam.dev)**.
 
 ## The theme
 
-A hand-rolled **8-bit console** theme: green phosphor on black, the page framed
-as a machine rather than a document. No Bootstrap, no jQuery, no upstream theme.
+A hand-rolled **personal terminal** theme, after the computers in *Alien* and
+*Alien: Isolation*: one still tube, one typeface, thin green boxes and solid
+green bars, with whatever is selected in off-white. No framework, no icon font,
+no animation.
 
 | Piece | Where |
 | --- | --- |
 | Palette (single source of truth) | `_config.yml`, the `crt-*` keys |
 | Layout + components | `assets/css/crt.css` |
 | Syntax highlighting | `assets/css/crt-syntax.css` |
-| Console behaviour | `assets/js/crt.js` |
-| Machine chrome (HUD strips) | `_includes/hud-top.html`, `_includes/hud-bottom.html` |
+| Search, keys, cover images | `assets/js/crt.js` |
+| Title bar and menu, key hints | `_includes/hud-top.html`, `_includes/hud-bottom.html` |
 | Screens | `_layouts/`, `index.html`, `tags.html`, `404.html` |
 
-Structure: fixed HUD strips top and bottom, a scrolling "screen" between them,
-and content built from framed panels, label/value readouts and catalog rows.
-
-Interactions: `1`–`9` jump to menu entries, `/` opens search, `Esc` closes it,
-and the Konami code switches the tube to amber phosphor.
+Keys: `1` to `9` open menu entries, left and right move between posts, `/`
+opens search, `Esc` closes it, and the Konami code switches the tube to amber.
 
 ### Retuning the look
 
-Every colour resolves from `_config.yml`, so a full palette change is a config
-edit — `assets/css/crt.css` needs no changes:
+Every colour resolves from `_config.yml`, so a palette change is a config edit:
 
 ```yaml
-crt-bg: "#000a02"        # tube black
-crt-green: "#33ff66"     # primary phosphor
-crt-green-hi: "#ccffdb"  # hot phosphor / headings
-crt-green-mid: "#19b347" # secondary text
-crt-green-dim: "#0d7a33" # meta, labels
-crt-line: "#0a4d22"      # rules, borders, pixel shadows
-crt-amber: "#ffb000"     # sparing accent
+crt-bg: "#020c05"        # the tube
+crt-panel: "#053b1d"     # fill of a selected box, quiet rules
+crt-green: "#00a44b"     # solid bars
+crt-green-mid: "#27b566" # labels, dates, headings
+crt-line: "#12944c"      # box outlines
+crt-text: "#c3dccc"      # reading text
+crt-lit: "#e6f5ec"       # whatever is selected
+crt-link: "#48d1c1"      # links
 ```
 
-Typography lives in the `:root` block of `assets/css/crt.css`: `--font-display`
-(Press Start 2P) for chrome and headings, `--font-body` (IBM Plex Mono) for
-reading and code, and `--font-glyph` for block/box-drawing characters, which
-Press Start 2P does not include.
-
-Body text carries no glow on purpose -- the phosphor bloom is reserved for
-chrome and headings so long posts stay legible. `--glow` / `--glow-strong`
-control it.
+The typeface is DotGothic16, set in `--font` in `assets/css/crt.css`. The
+wordmark uses `--font-glyph`, because it is drawn in block characters. Labels
+only say things that are true: no made-up status readouts.
 
 ## Running it locally
 

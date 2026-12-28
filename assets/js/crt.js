@@ -1,6 +1,5 @@
 // Thought Dumpster — console shell behaviour.
-// No jQuery / Bootstrap: the HUD, menu, search overlay and key bindings are
-// all handled here.
+// Search overlay, cover images and key bindings.
 
 (function () {
   'use strict';
@@ -8,59 +7,10 @@
   var CRT = {
 
     init: function () {
-      CRT.powerOn();
-      CRT.clock();
-      CRT.menu();
-      CRT.hudScroll();
       CRT.cover();
       CRT.search();
       CRT.keys();
       CRT.amber();
-    },
-
-    // Drop the power-on overlay once it has played so it can never trap input.
-    powerOn: function () {
-      var el = document.querySelector('.crt-power');
-      if (!el) { return; }
-      window.setTimeout(function () {
-        if (el.parentNode) { el.parentNode.removeChild(el); }
-      }, 900);
-    },
-
-    // Live clock in the top HUD.
-    clock: function () {
-      var el = document.getElementById('hud-clock');
-      if (!el) { return; }
-      var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
-      var tick = function () {
-        var d = new Date();
-        el.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
-      };
-      tick();
-      window.setInterval(tick, 1000);
-    },
-
-    // Mobile menu toggle (replaces Bootstrap collapse).
-    menu: function () {
-      var btn = document.getElementById('menu-toggle');
-      var menu = document.getElementById('hud-menu');
-      if (!btn || !menu) { return; }
-
-      btn.addEventListener('click', function () {
-        var open = menu.classList.toggle('is-open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-    },
-
-    // Compact the top HUD once the screen has scrolled.
-    hudScroll: function () {
-      var hud = document.querySelector('.hud--top');
-      if (!hud) { return; }
-      var onScroll = function () {
-        hud.classList.toggle('is-compact', window.pageYOffset > 40);
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
     },
 
     // --- Cover image rotation ------------------------------------------------
@@ -130,7 +80,7 @@
       });
     },
 
-    // --- Keyboard: number keys jump, "/" searches, ESC closes ----------------
+    // --- Keyboard: 1-9 menu, arrows previous/next entry, "/" search, ESC close
 
     keys: function () {
       var typing = function (el) {
@@ -153,8 +103,16 @@
           return;
         }
 
+        // Leave the arrows to code blocks and video, which use them to scroll and seek.
+        if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.shiftKey && !e.target.closest('pre, video')) {
+          var overlay = document.getElementById('search-overlay');
+          var entry = document.querySelector('.pager a[rel="' + (e.key === 'ArrowLeft' ? 'prev' : 'next') + '"]');
+          if (entry && (!overlay || overlay.hidden)) { entry.click(); }
+          return;
+        }
+
         if (/^[1-9]$/.test(e.key)) {
-          var target = document.querySelector('.hud--top .mi[data-key="' + e.key + '"]');
+          var target = document.querySelector('.menu__item[data-key="' + e.key + '"]');
           if (target && target.href) {
             e.preventDefault();
             window.location.href = target.href;

@@ -1,15 +1,9 @@
-{%- comment -%} Bottom HUD: key hints on the left, machine signature on the right. {%- endcomment -%}
-
-<footer class="hud hud--bottom">
-  <span class="hint"><b>1-9</b>JUMP</span>
-  <span class="hint"><b>/</b>SEARCH</span>
-  <span class="hint"><b>ESC</b>CLOSE</span>
-  <span class="hint hint--wide"><b>&uarr;&darr;</b>SCROLL</span>
-
-  <span class="hud__spacer"></span>
-
-  <span class="hint hint--sig">
-    {%- if site.author %}{{ site.author | upcase }}{% endif -%}
-    {%- if site.url-pretty %} &middot; {{ site.url-pretty | upcase }}{% endif -%}
-  </span>
+{%- comment -%} Key hints. Only lists keys that crt.js really handles. {%- endcomment -%}
+<footer class="hud hud--bottom" aria-label="Keyboard shortcuts">
+  <span>1-{{ site.navbar-links.size | plus: 1 }}: menu</span>
+  {%- if page.layout == "post" -%}
+    {%- if page.previous.url %}<span>Left: previous entry</span>{% endif -%}
+    {%- if page.next.url %}<span>Right: next entry</span>{% endif -%}
+  {%- endif -%}
+  {%- if site.post_search %}<span>/: search</span>{% endif -%}
 </footer>
