@@ -38,7 +38,7 @@ crt-lit: "#e6f5ec"       # whatever is selected
 crt-link: "#48d1c1"      # links
 ```
 
-The typeface is DotGothic16, set in `--font` in `assets/css/crt.css`. The
+The typeface is IBM Plex Mono, set in `--font` in `assets/css/crt.css`. The
 wordmark uses `--font-glyph`, because it is drawn in block characters. Labels
 only say things that are true: no made-up status readouts.
 

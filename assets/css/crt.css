@@ -5,7 +5,7 @@ layout: null
 /* ==========================================================================
    THOUGHT DUMPSTER — personal terminal
    One tube, one typeface, thin green boxes and solid green bars. Whatever is
-   selected turns off-white. Nothing moves. Palette comes from _config.yml.
+   selected turns off-white. Only the cursor moves. Palette comes from _config.yml.
    ========================================================================== */
 
 @import url("crt-syntax.css");
@@ -21,20 +21,22 @@ layout: null
   --link:      {{ site.crt-link      | default: "#48d1c1" }};
   --case:      #0a0d0b;
 
-  --font: "DotGothic16", ui-monospace, Menlo, monospace;
+  --font: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --font-glyph: ui-monospace, Menlo, "DejaVu Sans Mono", "Courier New", monospace;
 
   --bezel: 14px;
   --pad: 26px;
-  --bar: 42px;
+  --bar: 2.625rem;
   --hud-top: calc(var(--bezel) + var(--pad) + var(--bar));
-  --hud-bottom: 46px;
+  --hud-bottom: 2.875rem;
   --join: 28px;            /* gap the menu's joining line crosses */
+  --wide: calc(60em + 60px); /* 100 columns, at 0.6em each, plus a sheet's sides */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
+  font-size: clamp(100%, 64% + 0.4vw, 125%); /* grows from 1440px to 2440px wide */
   background: var(--bg);
   color-scheme: dark;
   scrollbar-color: var(--line) var(--case);
@@ -48,7 +50,7 @@ body {
   padding: 0 calc(var(--bezel) + var(--pad));
   background: var(--bg);
   color: var(--text);
-  font: 400 1.25rem/1.6 var(--font);
+  font: 400 1.1875rem/1.6 var(--font);
   font-variant-ligatures: none; /* keep every character on the grid */
   overflow-wrap: break-word;
 }
@@ -81,7 +83,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
    Title bar, menu, key hints
    ========================================================================== */
 
-.hud--top, .menu, .screen { max-width: 1120px; margin-inline: auto; }
+.hud--top, .menu, .screen { max-width: var(--wide); margin-inline: auto; }
 
 .hud--top { position: sticky; top: 0; z-index: 1000; height: var(--hud-top); padding-top: calc(var(--bezel) + var(--pad)); background: var(--bg); }
 
@@ -91,7 +93,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   padding: 0 8px 0 16px;
   background: var(--green);
   color: #000;
-  font-size: 1.625rem;
+  font-size: 1.5rem;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -104,11 +106,11 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   position: relative;
   flex: 1 1 0;
   min-width: 9rem;
-  height: 54px;
+  height: 3.375rem;
   padding: 0 14px;
   border: 2px solid var(--line);
   color: var(--text);
-  line-height: 50px;
+  line-height: calc(3.375rem - 4px);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -122,8 +124,10 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   z-index: 1000;
   display: flex; justify-content: center;
   height: var(--hud-bottom);
-  padding-top: 5px;
+  align-items: center;
   background: var(--bg);
+  font-size: 1rem;
+  white-space: nowrap;
 }
 .hud--bottom span + span::before { content: "|"; margin: 0 0.7em; color: var(--green-mid); }
 
@@ -165,10 +169,15 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   border: 2px solid var(--lit);
   background: var(--panel);
   color: var(--lit);
-  font-size: 1.75rem;
+  font-size: 1.625rem;
   line-height: 1.3;
   text-transform: uppercase;
 }
+/* The terminal's block cursor, one per screen. A no-break space keeps it on the last word's line. */
+.head__title::after, .boot__sub::after { content: "\a0"; margin-left: 0.25em; background: var(--lit); animation: blink 1.06s step-end infinite; }
+@keyframes blink { 50% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .head__title::after, .boot__sub::after { animation: none; } }
+
 .head__facts { margin-top: 10px; padding: 6px 20px; border: 2px solid var(--panel); }
 
 .sheet { margin-top: 18px; padding: 28px 28px 36px; border: 2px solid var(--line); border-top: 22px solid var(--green); }
@@ -179,7 +188,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   background: var(--green);
   color: #000;
   font-size: inherit;
-  line-height: 38px;
+  line-height: 2.375rem;
   text-transform: uppercase;
 }
 
@@ -192,11 +201,13 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .catalog__row { position: relative; }
 .catalog__row + .catalog__row { border-top: 2px solid var(--panel); }
 
-.catalog__link { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 0 20px; padding: 20px 20px 54px; color: var(--text); }
+.catalog__link { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: 0 20px; padding: 20px 20px 6px; color: var(--text); }
 .catalog__link:hover { text-decoration: none; }
-.catalog__idx { color: var(--green-mid); font-size: 1.375rem; line-height: 1.4; }
+/* The whole row opens the entry, except the tags on top of it. */
+.catalog__link::after { content: ""; position: absolute; inset: 0; }
+.catalog__idx { color: var(--green-mid); font-size: 1.25rem; line-height: 1.4; }
 .catalog__head { display: flex; justify-content: space-between; gap: 24px; }
-.catalog__title { color: var(--lit); font-size: 1.375rem; line-height: 1.4; }
+.catalog__title { color: var(--lit); font-size: 1.25rem; line-height: 1.4; }
 .catalog__date { flex: none; color: var(--green-mid); }
 .catalog__sub { display: block; }
 .catalog__excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin-top: 4px; overflow: hidden; }
@@ -204,7 +215,8 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .catalog__thumb { display: flex; width: 104px; height: 104px; margin-bottom: -34px; border: 2px solid var(--line); overflow: hidden; }
 .catalog__thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-.catalog__tags { position: absolute; left: 84px; right: 150px; bottom: 16px; max-height: 32px; overflow: hidden; }
+.catalog__tags { position: relative; padding: 0 150px 16px calc(3rem + 40px); pointer-events: none; }
+.catalog__tags .tag { pointer-events: auto; }
 
 /* The selected entry gets the same lit box and side bars as the open menu item. */
 .catalog__row:hover, .catalog__row:focus-within { background: var(--panel); box-shadow: inset 14px 0 0 var(--lit), inset -14px 0 0 var(--lit), inset 0 0 0 2px var(--lit); }
@@ -232,22 +244,18 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
    Document body
    ========================================================================== */
 
-/* 80 columns: every character is half an em wide. */
-.doc > * { max-width: 40em; }
-/* Code may use the whole sheet. */
-.doc > .highlighter-rouge, .doc > .highlight, .doc > pre, .doc > table { max-width: none; }
 .doc > * + * { margin-top: 1.4em; }
-.doc strong { color: #fff; }
+.doc strong { color: #fff; font-weight: 600; }
 .doc em { color: var(--lit); font-style: normal; text-decoration: underline dotted var(--green-mid); text-underline-offset: 0.25em; }
 .doc a :is(em, strong) { color: inherit; text-decoration: inherit; }
 
-.doc :is(h1, h2, h3, h4, h5, h6) { margin-top: 2em; color: var(--green-mid); font-size: inherit; line-height: 1.35; text-transform: uppercase; }
-.doc h1 { max-width: none; font-size: 1.625rem; }
-.doc h2 { max-width: none; font-size: 1.4375rem; }
+.doc :is(h1, h2, h3, h4, h5, h6) { margin-top: 2em; color: var(--green-mid); font-size: inherit; font-weight: 600; line-height: 1.35; text-transform: uppercase; }
+.doc h1 { font-size: 1.5rem; }
+.doc h2 { font-size: 1.3125rem; }
 .doc > :first-child { margin-top: 0; }
 .doc > :is(h1, h2, h3, h4, h5, h6) + * { margin-top: 0.6em; }
 
-.doc img, .doc video { margin-block: 1.2em; border: 2px solid var(--line); }
+.doc img, .doc video { max-width: min(100%, 50rem) !important; /* also over inline styles in posts */ margin-block: 1.2em; border: 2px solid var(--line); }
 
 .doc :is(ul, ol) { padding-left: 1.6em; }
 .doc ul { list-style: square; }
@@ -266,7 +274,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 code, pre { font-family: var(--font); }
 code { padding: 0 0.3em; background: var(--panel); color: var(--lit); font-size: 1em; }
 /* The size sits on pre, not on the code inside: tab stops are measured in pre's font. */
-pre { padding: 18px 20px; border: 2px solid var(--line); background: #000401; font-size: 1.125rem; line-height: 1.45; tab-size: 4; overflow-x: auto; }
+pre { padding: 18px 20px; border: 2px solid var(--line); background: #000401; font-size: 1.0625rem; line-height: 1.5; tab-size: 4; overflow-x: auto; }
 pre.boot__logo { padding: 0; border: 0; background: none; overflow: hidden; }
 pre code { padding: 0; background: none; color: var(--text); }
 .language-nasm pre { tab-size: 8; }
@@ -295,9 +303,9 @@ pre code { padding: 0; background: none; color: var(--text); }
 .pager--list .pager__btn--next { justify-self: end; grid-column: 3; text-align: right; }
 
 .overlay { position: fixed; inset: 0; z-index: 1400; padding: 12vh 24px 24px; background: rgba(0, 0, 0, 0.75); overflow-y: auto; }
-.overlay__frame { max-width: 860px; margin: 0 auto; padding-bottom: 20px; border: 2px solid var(--lit); background: var(--bg); }
+.overlay__frame { max-width: 54rem; margin: 0 auto; padding-bottom: 20px; border: 2px solid var(--lit); background: var(--bg); }
 .overlay__frame .sheet__bar button { text-transform: uppercase; }
-#nav-search-input { display: block; width: calc(100% - 40px); margin: 20px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 0; background: var(--panel); color: var(--lit); }
+#nav-search-input { display: block; width: calc(100% - 40px); margin: 20px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 0; background: var(--panel); color: var(--lit); caret-color: var(--lit); caret-shape: block; }
 #nav-search-input:focus { border-color: var(--lit); outline: 0; }
 #nav-search-input::placeholder { color: var(--text); opacity: 1; }
 .overlay .filelist { margin: 0 20px; }
@@ -323,11 +331,11 @@ pre code { padding: 0; background: none; color: var(--text); }
 
 @media (max-width: 760px) {
   :root { --bezel: 6px; --pad: 12px; }
-  body { font-size: 1.1875rem; }
+  body { font-size: 1.0625rem; }
   .tube { border-radius: 18px; box-shadow: 0 0 0 1px #1c241f, 0 0 0 60px var(--case), inset 0 0 36px rgba(0, 0, 0, 0.45); }
-  .hud__brand, .head__title { font-size: 1.375rem; }
+  .hud__brand, .head__title { font-size: 1.25rem; }
   .menu { padding: 14px 0 18px; }
-  .menu__item { height: 46px; padding: 0 10px; line-height: 42px; }
+  .menu__item { height: 46px; padding: 0 10px; font-size: min(0.9375rem, 4vw); line-height: 42px; }
   .menu__item.is-open { padding: 0 4px; border-width: 2px 8px; }
   .menu__key { display: none; }
   .boot { padding: 18px 16px 14px; }
@@ -343,11 +351,11 @@ pre code { padding: 0; background: none; color: var(--text); }
   .catalog__idx, .catalog__thumb { display: none; }
   .catalog__head { display: block; }
   .catalog__title, .catalog__date { display: block; }
-  .catalog__tags { position: static; max-height: none; margin-top: -10px; padding: 0 14px 14px; }
+  .catalog__tags { margin-top: -10px; padding: 0 14px 14px; }
   .catalog__row:is(:hover, :focus-within) { box-shadow: inset 6px 0 0 var(--lit), inset -6px 0 0 var(--lit), inset 0 0 0 2px var(--lit); }
 
   .filelist__link { grid-template-columns: minmax(0, 1fr); line-height: 1.45; }
-  pre { padding: 14px; font-size: 1.0625rem; }
+  pre { padding: 14px; font-size: 0.9375rem; }
   .pager--entry { grid-template-columns: minmax(0, 1fr); }
   .pager--list .pager__btn { min-width: 0; }
   .overlay { padding: 24px 16px; }
