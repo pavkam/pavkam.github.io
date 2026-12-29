@@ -8,7 +8,7 @@ layout: null
    selected turns off-white. Only the cursor moves. Palette comes from _config.yml.
    ========================================================================== */
 
-@import url("crt-syntax.css");
+@import url("crt-syntax.css?v={{ site.time | date: '%s' }}");
 
 :root {
   --bg:        {{ site.crt-bg        | default: "#020c05" }};
@@ -30,13 +30,12 @@ layout: null
   --hud-top: calc(var(--bezel) + var(--pad) + var(--bar));
   --hud-bottom: 2.875rem;
   --join: 28px;            /* gap the menu's joining line crosses */
-  --wide: calc(67.2em + 60px); /* 112 columns, at 0.6em each, plus a sheet's sides */
+  --wide: clamp(75rem, 50rem + 28vw, 93rem); /* the panel grows with the window, the text does not */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  font-size: clamp(100%, 64% + 0.4vw, 125%); /* grows from 1440px to 2440px wide */
   background: var(--bg);
   color-scheme: dark;
   scrollbar-color: var(--line) var(--case);
