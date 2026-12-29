@@ -30,7 +30,7 @@ layout: null
   --hud-top: calc(var(--bezel) + var(--pad) + var(--bar));
   --hud-bottom: 2.875rem;
   --join: 28px;            /* gap the menu's joining line crosses */
-  --wide: calc(60em + 60px); /* 100 columns, at 0.6em each, plus a sheet's sides */
+  --wide: calc(67.2em + 60px); /* 112 columns, at 0.6em each, plus a sheet's sides */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -50,7 +50,7 @@ body {
   padding: 0 calc(var(--bezel) + var(--pad));
   background: var(--bg);
   color: var(--text);
-  font: 400 1.1875rem/1.6 var(--font);
+  font: 400 1.0625rem/1.6 var(--font);
   font-variant-ligatures: none; /* keep every character on the grid */
   overflow-wrap: break-word;
 }
@@ -93,7 +93,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   padding: 0 8px 0 16px;
   background: var(--green);
   color: #000;
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -126,7 +126,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   height: var(--hud-bottom);
   align-items: center;
   background: var(--bg);
-  font-size: 1rem;
+  font-size: 0.875rem;
   white-space: nowrap;
 }
 .hud--bottom span + span::before { content: "|"; margin: 0 0.7em; color: var(--green-mid); }
@@ -169,7 +169,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   border: 2px solid var(--lit);
   background: var(--panel);
   color: var(--lit);
-  font-size: 1.625rem;
+  font-size: 1.5rem;
   line-height: 1.3;
   text-transform: uppercase;
 }
@@ -205,9 +205,9 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .catalog__link:hover { text-decoration: none; }
 /* The whole row opens the entry, except the tags on top of it. */
 .catalog__link::after { content: ""; position: absolute; inset: 0; }
-.catalog__idx { color: var(--green-mid); font-size: 1.25rem; line-height: 1.4; }
+.catalog__idx { color: var(--green-mid); font-size: 1.125rem; line-height: 1.4; }
 .catalog__head { display: flex; justify-content: space-between; gap: 24px; }
-.catalog__title { color: var(--lit); font-size: 1.25rem; line-height: 1.4; }
+.catalog__title { color: var(--lit); font-size: 1.125rem; line-height: 1.4; }
 .catalog__date { flex: none; color: var(--green-mid); }
 .catalog__sub { display: block; }
 .catalog__excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin-top: 4px; overflow: hidden; }
@@ -250,8 +250,8 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .doc a :is(em, strong) { color: inherit; text-decoration: inherit; }
 
 .doc :is(h1, h2, h3, h4, h5, h6) { margin-top: 2em; color: var(--green-mid); font-size: inherit; font-weight: 600; line-height: 1.35; text-transform: uppercase; }
-.doc h1 { font-size: 1.5rem; }
-.doc h2 { font-size: 1.3125rem; }
+.doc h1 { font-size: 1.375rem; }
+.doc h2 { font-size: 1.1875rem; }
 .doc > :first-child { margin-top: 0; }
 .doc > :is(h1, h2, h3, h4, h5, h6) + * { margin-top: 0.6em; }
 
@@ -274,7 +274,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 code, pre { font-family: var(--font); }
 code { padding: 0 0.3em; background: var(--panel); color: var(--lit); font-size: 1em; }
 /* The size sits on pre, not on the code inside: tab stops are measured in pre's font. */
-pre { padding: 18px 20px; border: 2px solid var(--line); background: #000401; font-size: 1.0625rem; line-height: 1.5; tab-size: 4; overflow-x: auto; }
+pre { padding: 18px 20px; border: 2px solid var(--line); background: #000401; font-size: 0.9375rem; line-height: 1.5; tab-size: 4; overflow-x: auto; }
 pre.boot__logo { padding: 0; border: 0; background: none; overflow: hidden; }
 pre code { padding: 0; background: none; color: var(--text); }
 .language-nasm pre { tab-size: 8; }
@@ -331,7 +331,6 @@ pre code { padding: 0; background: none; color: var(--text); }
 
 @media (max-width: 760px) {
   :root { --bezel: 6px; --pad: 12px; }
-  body { font-size: 1.0625rem; }
   .tube { border-radius: 18px; box-shadow: 0 0 0 1px #1c241f, 0 0 0 60px var(--case), inset 0 0 36px rgba(0, 0, 0, 0.45); }
   .hud__brand, .head__title { font-size: 1.25rem; }
   .menu { padding: 14px 0 18px; }
@@ -355,7 +354,7 @@ pre code { padding: 0; background: none; color: var(--text); }
   .catalog__row:is(:hover, :focus-within) { box-shadow: inset 6px 0 0 var(--lit), inset -6px 0 0 var(--lit), inset 0 0 0 2px var(--lit); }
 
   .filelist__link { grid-template-columns: minmax(0, 1fr); line-height: 1.45; }
-  pre { padding: 14px; font-size: 0.9375rem; }
+  pre { padding: 14px; }
   .pager--entry { grid-template-columns: minmax(0, 1fr); }
   .pager--list .pager__btn { min-width: 0; }
   .overlay { padding: 24px 16px; }
